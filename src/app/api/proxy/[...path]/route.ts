@@ -7,12 +7,12 @@ const BASE_URL = process.env.API_BASE_URL || "https://learn.smktelkom-mlg.sch.id
 
 async function handleProxy(req: NextRequest, params: { path: string[] }) {
   // In auth.ts, we explicitly hardcoded the cookie name to be the same in all environments
-  const cookieName = "next-auth.session-token.klikbelanja";
+  const cookieName = "next-auth.session-token.tokocepat";
 
   // Use getToken directly — more reliable than getServerSession in App Router route handlers
   const jwtPayload = await getToken({ 
     req, 
-    secret: process.env.NEXTAUTH_SECRET || "klikbelanja-super-secret-key-development",
+    secret: process.env.NEXTAUTH_SECRET || "tokocepat-super-secret-key-development",
     cookieName
   });
   const tokenStr = (jwtPayload?.token as string) || null;

@@ -106,7 +106,7 @@ export default function History({
               <div className="mb-6 flex justify-between bg-primary/5 p-5 rounded-2xl border border-primary/10">
                 <div>
                   <p className="text-gray-500 mb-1 text-[10px] font-bold uppercase tracking-widest">Diterbitkan oleh</p>
-                  <p className="font-bold text-gray-900">KlikBelanja Official</p>
+                  <p className="font-bold text-gray-900">TokoCepat Official</p>
                 </div>
                 <div className="text-right">
                   <p className="text-gray-500 mb-1 text-[10px] font-bold uppercase tracking-widest">Tanggal</p>

@@ -94,7 +94,7 @@ export default function Register() {
             <div className="bg-primary/10 p-2.5 rounded-xl">
               <Package className="h-7 w-7 text-primary" />
             </div>
-            <span className="text-2xl font-black text-gray-900 tracking-tight">KlikBelanja</span>
+            <span className="text-2xl font-black text-gray-900 tracking-tight">TokoCepat</span>
           </div>
 
           <div className="mb-8">

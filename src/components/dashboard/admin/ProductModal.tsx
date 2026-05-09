@@ -131,7 +131,7 @@ export default function ProductModal({
                     <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">Format PNG/JPG • Maks 2MB</span>
                   </div>
                 </div>
-                <input type="file" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={handleImageChange} accept="image/*" name="image" />
+                <input type="file" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-50" onChange={handleImageChange} accept="image/*" name="image" />
               </div>
             </div>
           </form>

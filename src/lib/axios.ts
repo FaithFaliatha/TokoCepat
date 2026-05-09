@@ -3,6 +3,20 @@ import { signOut } from "next-auth/react";
 
 const api = axios.create();
 
+// Global request interceptor: auto attach auth token from cookies
+api.interceptors.request.use(
+  (config) => {
+    if (typeof window !== "undefined") {
+      const match = document.cookie.match(new RegExp('(^| )auth_token=([^;]+)'));
+      if (match && match[2]) {
+        config.headers.Authorization = `Bearer ${match[2]}`;
+      }
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
 // Global response interceptor: auto sign-out on 401 from proxy APIs
 api.interceptors.response.use(
   (response) => response,

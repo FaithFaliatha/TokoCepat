@@ -1,17 +1,16 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import { useEffect, useState, useMemo, Suspense } from "react";
-import { useSession } from "next-auth/react";
+import { useEffect, useState, useMemo, Suspense, useRef } from "react";
+import { useSession, signOut } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import api from "@/lib/axios";
 import axios from "axios";
-import { ShoppingCart, FileText, Store, Menu } from "lucide-react";
+import { ShoppingCart, FileText, Store, LogOut } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
 
 // Components
-import Sidebar from "@/components/dashboard/Sidebar";
 import Catalog from "@/components/dashboard/user/Catalog";
 import Cart from "@/components/dashboard/user/Cart";
 import History from "@/components/dashboard/user/History";
@@ -50,6 +49,7 @@ function UserDashboardContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get("search") || "";
+  const tabParam = searchParams.get("tab");
   const { cartItems, updateQuantity, removeFromCart, addToCart } = useCart();
   
   const [activeTab, setActiveTab] = useState<"catalog" | "bill" | "invoice">("catalog");
@@ -67,10 +67,34 @@ function UserDashboardContent() {
   const [loading, setLoading] = useState(true);
   const [selectedInvoice, setSelectedInvoice] = useState<HistoryItem | null>(null);
   const [addedItem, setAddedItem] = useState<number | null>(null);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [checkedItems, setCheckedItems] = useState<number[]>([]);
+  const [isNavVisible, setIsNavVisible] = useState(true);
+  const lastScrollY = useRef(0);
 
   const baseUrlImage = "/api/image/";
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (typeof window !== "undefined") {
+        const currentScrollY = window.scrollY;
+        if (currentScrollY > lastScrollY.current && currentScrollY > 50) {
+          setIsNavVisible(false);
+        } else {
+          setIsNavVisible(true);
+        }
+        lastScrollY.current = currentScrollY;
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (tabParam === "bill" || tabParam === "catalog" || tabParam === "invoice") {
+      setActiveTab(tabParam);
+    }
+  }, [tabParam]);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -212,39 +236,25 @@ function UserDashboardContent() {
     );
   }
 
-  const sidebarItems = [
-    { id: "catalog", label: "Katalog Produk", icon: <Store className="h-5 w-5" /> },
-    { id: "bill", label: "Keranjang", icon: <ShoppingCart className="h-5 w-5" /> },
-    { id: "invoice", label: "Riwayat Pembelian", icon: <FileText className="h-5 w-5" /> },
-  ];
+  const navItems = [
+    { id: "catalog", label: "Katalog", icon: <Store className="h-6 w-6" /> },
+    { id: "bill", label: "Keranjang", icon: <ShoppingCart className="h-6 w-6" /> },
+    { id: "invoice", label: "Riwayat", icon: <FileText className="h-6 w-6" /> },
+  ] as const;
 
   return (
-    <div className="flex h-screen bg-gray-50 overflow-hidden">
-      <Sidebar 
-        isOpen={isSidebarOpen} 
-        onClose={() => setIsSidebarOpen(false)} 
-        activeTab={activeTab} 
-        onTabChange={(id) => setActiveTab(id)} 
-        items={sidebarItems} 
-        user={session?.user || {}} 
-      />
-
-      <main className="flex-1 flex flex-col h-screen overflow-hidden relative bg-[#F8FAFC]">
-        <header className="bg-white border-b border-gray-200 h-16 flex items-center px-4 lg:px-8 justify-between shrink-0 shadow-sm z-10">
-          <div className="flex items-center gap-4">
-            <button className="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md" onClick={() => setIsSidebarOpen(true)}>
-              <Menu className="h-6 w-6" />
-            </button>
-            <h1 className="text-xl font-bold text-gray-800 hidden sm:block">
-              {activeTab === 'catalog' ? 'Mall KlikBelanja' : activeTab === 'bill' ? 'Keranjang Anda' : 'Invoice & Tagihan'}
-            </h1>
-          </div>
-          <div className="text-sm font-medium text-gray-500 bg-gray-100 px-4 py-1.5 rounded-full">
-            Customer Dashboard
+    <div className="flex flex-col min-h-screen bg-[#F8FAFC]">
+      <main className="flex-1 flex flex-col w-full pb-20">
+        <header className={`bg-white border-b border-gray-200 h-16 flex items-center px-4 lg:px-8 justify-between shrink-0 shadow-sm z-10 sticky top-0 transition-transform duration-300 ${isNavVisible ? "translate-y-0" : "-translate-y-full"}`}>
+          <h1 className="text-xl font-bold text-gray-800">
+            {activeTab === 'catalog' ? 'Mall TokoCepat' : activeTab === 'bill' ? 'Keranjang Anda' : 'Riwayat Transaksi'}
+          </h1>
+          <div className="text-sm font-medium text-primary bg-orange-50 px-4 py-1.5 rounded-full border border-orange-100">
+            Dashboard Pembeli
           </div>
         </header>
 
-        <div className="flex-1 overflow-y-auto p-4 lg:p-8">
+        <div className="flex-1 p-4 lg:p-8">
           {activeTab === "catalog" && (
             <Catalog 
               loading={loading} 
@@ -285,6 +295,45 @@ function UserDashboardContent() {
           )}
         </div>
       </main>
+
+      {/* Bottom Navigation */}
+      <nav className={`fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around items-center h-20 z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] pb-safe transition-transform duration-300 ${isNavVisible ? "translate-y-0" : "translate-y-full"}`}>
+        {navItems.map((item) => (
+          <button
+            key={item.id}
+            onClick={() => {
+              setActiveTab(item.id);
+              router.push(`/dashboard/user?tab=${item.id}`);
+            }}
+            className={`flex flex-col items-center justify-center w-full h-full gap-1 transition-colors duration-300 ${
+              activeTab === item.id ? "text-primary" : "text-gray-400 hover:text-gray-600"
+            }`}
+          >
+            <div className={`p-2 rounded-2xl transition-all duration-300 ${activeTab === item.id ? "bg-orange-50 scale-110" : ""}`}>
+              {item.icon}
+            </div>
+            <span className={`text-[10px] font-bold tracking-wide ${activeTab === item.id ? "text-primary" : "text-gray-500"}`}>
+              {item.label}
+            </span>
+            {activeTab === item.id && (
+              <div className="absolute top-0 w-12 h-1 bg-primary rounded-b-full"></div>
+            )}
+          </button>
+        ))}
+        
+        {/* Logout Button */}
+        <button
+          onClick={() => signOut({ callbackUrl: '/login' })}
+          className="flex flex-col items-center justify-center w-full h-full gap-1 text-gray-400 hover:text-red-500 transition-colors duration-300 group"
+        >
+          <div className="p-2 rounded-2xl transition-all duration-300 group-hover:bg-red-50 group-hover:scale-110">
+            <LogOut className="h-6 w-6" />
+          </div>
+          <span className="text-[10px] font-bold tracking-wide text-gray-500 group-hover:text-red-500">
+            Keluar
+          </span>
+        </button>
+      </nav>
     </div>
   );
 }

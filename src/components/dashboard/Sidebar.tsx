@@ -35,7 +35,7 @@ export default function Sidebar({
   onTabChange,
   items,
   user,
-  title = "KlikBelanja",
+  title = "TokoCepat",
   subtitle,
   logoIcon = <ShoppingCart className="h-6 w-6 text-primary" />
 }: SidebarProps) {
@@ -54,7 +54,7 @@ export default function Sidebar({
               <Package className="h-6 w-6 text-white" />
             </div>
             <div className="flex flex-col leading-none">
-              <span>KlikBelanja</span>
+              <span>TokoCepat</span>
               {subtitle && <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] mt-1">{subtitle}</span>}
             </div>
           </div>

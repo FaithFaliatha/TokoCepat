@@ -68,7 +68,7 @@ export const authOptions: NextAuthOptions = {
   },
   cookies: {
     sessionToken: {
-      name: `next-auth.session-token.klikbelanja`,
+      name: `next-auth.session-token.tokocepat`,
       options: {
         httpOnly: true,
         sameSite: "lax",
@@ -78,5 +78,5 @@ export const authOptions: NextAuthOptions = {
       },
     },
   },
-  secret: process.env.NEXTAUTH_SECRET || "klikbelanja-super-secret-key-development",
+  secret: process.env.NEXTAUTH_SECRET || "tokocepat-super-secret-key-development",
 };

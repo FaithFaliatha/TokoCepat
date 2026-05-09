@@ -120,7 +120,7 @@ export default async function Home() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Mengapa Memilih KlikBelanja?</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Mengapa Memilih TokoCepat?</h2>
             <p className="text-gray-500 max-w-2xl mx-auto">Kami berkomitmen memberikan pengalaman berbelanja online terbaik untuk Anda.</p>
           </div>
           
@@ -157,9 +157,9 @@ export default async function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex items-center justify-center gap-2 mb-4 text-white text-2xl font-bold">
             <ShoppingBag className="h-6 w-6 text-primary" />
-            KlikBelanja
+            TokoCepat
           </div>
-          <p>© 2026 KlikBelanja. All rights reserved.</p>
+          <p>© 2026 TokoCepat. All rights reserved.</p>
         </div>
       </footer>
     </div>

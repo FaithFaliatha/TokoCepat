@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KlikBelanja - Toko Online Terpercaya",
-  description: "Belanja mudah dan aman di KlikBelanja.",
+  title: "TokoCepat - Toko Online Terpercaya",
+  description: "Belanja mudah dan aman di TokoCepat.",
 };
 
 import { Toaster } from "sonner";

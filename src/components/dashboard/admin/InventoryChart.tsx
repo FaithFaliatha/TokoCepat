@@ -63,42 +63,49 @@ export default function InventoryChart({ loading, products, chartData }: Invento
             <BarChart data={chartData} margin={{ top: 20, right: 0, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#00AA5B" stopOpacity={1} />
-                  <stop offset="100%" stopColor="#00AA5B" stopOpacity={0.6} />
+                  <stop offset="0%" stopColor="#f97316" stopOpacity={1} />
+                  <stop offset="100%" stopColor="#eab308" stopOpacity={0.8} />
+                </linearGradient>
+                <linearGradient id="bgGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#fff7ed" stopOpacity={1} />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="8 8" vertical={false} stroke="#f1f5f9" />
+              <CartesianGrid strokeDasharray="8 8" vertical={false} stroke="#ffedd5" />
               <XAxis 
                 dataKey="name" 
                 axisLine={false} 
                 tickLine={false} 
-                tick={{ fontSize: 10, fill: '#94a3b8', fontWeight: 700 }} 
+                tick={{ fontSize: 10, fill: '#9ca3af', fontWeight: 800 }} 
                 dy={10}
               />
               <YAxis 
                 axisLine={false} 
                 tickLine={false} 
-                tick={{ fontSize: 10, fill: '#94a3b8', fontWeight: 700 }} 
+                tick={{ fontSize: 10, fill: '#9ca3af', fontWeight: 800 }} 
               />
               <Tooltip 
-                cursor={{ fill: '#f8fafc', radius: 10 }}
+                cursor={{ fill: '#fff7ed', radius: 10 }}
                 contentStyle={{ 
                   borderRadius: '1.5rem', 
-                  border: '1px solid #f1f5f9', 
-                  boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.05)',
+                  border: '1px solid #ffedd5', 
+                  boxShadow: '0 20px 25px -5px rgb(249 115 22 / 0.1)',
                   padding: '1rem',
                   fontSize: '12px',
-                  fontWeight: 'bold'
+                  fontWeight: 'bold',
+                  backgroundColor: '#ffffff'
                 }}
+                itemStyle={{ color: '#ea580c' }}
+                labelStyle={{ color: '#4b5563', marginBottom: '8px' }}
               />
               <Bar 
                 dataKey="stok" 
                 name="Jumlah Stok" 
                 fill="url(#barGradient)" 
                 radius={[12, 12, 0, 0]} 
-                barSize={32} 
-                animationDuration={1500}
-                animationEasing="ease-out"
+                barSize={36} 
+                animationDuration={2000}
+                animationEasing="ease-in-out"
               />
             </BarChart>
           </ResponsiveContainer>
